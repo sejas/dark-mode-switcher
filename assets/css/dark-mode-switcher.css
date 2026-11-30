@@ -1,0 +1,67 @@
+/**
+ * Dark Mode Switcher — dark palette + toggle button.
+ * Dark values mirror the sejas theme's styles/dark.json. The theme consumes
+ * only --wp--preset--color--* vars, so overriding them flips the whole site.
+ */
+
+html.dark {
+	--wp--preset--color--base: #14120D;
+	--wp--preset--color--contrast: #FAF6EF;
+	--wp--preset--color--contrast-2: #A39D8E;
+	--wp--preset--color--accent: #FF6B3D;
+	--wp--preset--color--line: #322E26;
+	color-scheme: dark;
+}
+
+/* Core nav hardcodes a white mobile overlay; follow the palette in dark mode */
+html.dark .wp-block-navigation__responsive-container.has-modal-open {
+	background-color: var(--wp--preset--color--base) !important;
+	color: var(--wp--preset--color--contrast) !important;
+}
+
+/* Toggle button — editorial: no radius, no shadow, currentColor icons */
+.dark-mode-toggle-item {
+	display: flex;
+	align-items: center;
+	list-style: none;
+}
+
+.dark-mode-toggle {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 2.25rem;
+	height: 2.25rem;
+	padding: 0;
+	margin: 0;
+	background: transparent;
+	border: none;
+	color: currentColor;
+	cursor: pointer;
+	transition: opacity 180ms ease-out;
+}
+
+.dark-mode-toggle:hover {
+	opacity: 0.6;
+}
+
+.dark-mode-toggle:focus-visible {
+	outline: 1px solid currentColor;
+	outline-offset: 2px;
+}
+
+/* Light mode shows the moon (action: go dark); dark mode shows the sun */
+.dms-icon {
+	display: none;
+}
+
+html:not(.dark) .dms-icon-moon,
+html.dark .dms-icon-sun {
+	display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.dark-mode-toggle {
+		transition: none;
+	}
+}
